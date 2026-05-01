@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna Sukhija — Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --brown: #6B2D0F;
+    --brown-light: #8B4A2A;
+    --brown-dark: #3D1A08;
+    --gold: #C9963A;
+    --gold-light: #E8C06A;
+    --ink: #1A1008;
+    --muted: #7A6A58;
+    --white: #FEFCF8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(107,45,15,0.15);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem; color: var(--brown); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--brown); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 4rem 5rem; }
+  .hero-tag { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 1; font-weight: 900; color: var(--brown-dark); margin-bottom: 0.3rem; }
+  .hero-name em { font-style: italic; color: var(--brown); }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(1rem, 2vw, 1.35rem); color: var(--muted); font-style: italic; margin-bottom: 2rem; }
+  .hero-bio { font-size: 0.95rem; line-height: 1.8; color: var(--ink); max-width: 420px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--brown); color: var(--cream); padding: 0.85rem 2rem; font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--brown); transition: all 0.25s; }
+  .btn-primary:hover { background: transparent; color: var(--brown); }
+  .btn-secondary { background: transparent; color: var(--brown); padding: 0.85rem 2rem; font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--brown); transition: all 0.25s; }
+  .btn-secondary:hover { background: var(--brown); color: var(--cream); }
+
+  .hero-right { background: var(--brown); position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 12px); }
+  .hero-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; position: relative; z-index: 2; }
+  .metric-card { background: rgba(245,240,232,0.08); padding: 1.8rem; border: 1px solid rgba(255,255,255,0.08); transition: background 0.2s; }
+  .metric-card:hover { background: rgba(245,240,232,0.14); }
+  .metric-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--gold-light); line-height: 1; margin-bottom: 0.4rem; }
+  .metric-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.6); line-height: 1.5; }
+  .metric-platform { font-size: 0.7rem; color: var(--gold); margin-top: 0.3rem; font-weight: 500; }
+
+  section { padding: 6rem 5rem; }
+  .section-label { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--brown-dark); line-height: 1.15; margin-bottom: 3rem; }
+  .section-title em { font-style: italic; color: var(--brown); }
+
+  .skills-section { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .skill-block { background: var(--cream); padding: 2.5rem; border-left: 3px solid transparent; transition: border-color 0.2s, background 0.2s; }
+  .skill-block:hover { border-left-color: var(--brown); background: var(--white); }
+  .skill-icon { width: 42px; height: 42px; background: var(--brown); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.2rem; }
+  .skill-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 0.8rem; }
+  .skill-desc { font-size: 0.875rem; line-height: 1.7; color: var(--muted); font-weight: 300; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; background: var(--brown); color: var(--cream); }
+
+  .projects-section { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .project-card { background: var(--white); border: 1px solid rgba(107,45,15,0.1); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(107,45,15,0.12); }
+  .project-header { background: var(--brown); padding: 2rem; position: relative; overflow: hidden; }
+  .project-header::after { content: ''; position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; border: 2px solid rgba(255,255,255,0.1); border-radius: 50%; }
+  .project-num { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: rgba(245,240,232,0.1); line-height: 1; position: absolute; right: 1.5rem; top: 0.5rem; }
+  .project-type { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.5rem; }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); line-height: 1.2; }
+  .project-tagline { font-size: 0.8rem; color: rgba(245,240,232,0.65); margin-top: 0.3rem; font-style: italic; }
+  .project-body { padding: 2rem; }
+  .project-desc { font-size: 0.875rem; line-height: 1.75; color: var(--muted); margin-bottom: 1.5rem; font-weight: 300; }
+  .project-results { border-top: 1px solid rgba(107,45,15,0.1); padding-top: 1.2rem; }
+  .results-title { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brown); margin-bottom: 0.8rem; }
+  .result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px dashed rgba(107,45,15,0.1); font-size: 0.82rem; }
+  .result-row:last-child { border-bottom: none; }
+  .result-metric { font-family: 'Space Mono', monospace; font-weight: 700; color: var(--brown); }
+  .result-desc { color: var(--muted); font-weight: 300; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .tool-chip { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.06em; padding: 0.25rem 0.6rem; border: 1px solid rgba(107,45,15,0.2); color: var(--muted); }
+  .project-url { display: inline-block; margin-top: 1rem; font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--brown); text-decoration: none; border-bottom: 1px solid var(--brown); padding-bottom: 1px; transition: opacity 0.2s; }
+  .project-url:hover { opacity: 0.6; }
+
+  .certs-section { background: var(--brown-dark); }
+  .certs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px; }
+  .cert-card { background: rgba(245,240,232,0.05); padding: 1.8rem 1.5rem; border: 1px solid rgba(255,255,255,0.05); transition: background 0.2s; position: relative; overflow: hidden; }
+  .cert-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gold); transition: height 0.3s; }
+  .cert-card:hover::before { height: 100%; }
+  .cert-card:hover { background: rgba(245,240,232,0.09); }
+  .cert-issuer { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .cert-name { font-size: 0.875rem; color: var(--cream); line-height: 1.45; }
+
+  .education-section { background: var(--white); }
+  .edu-timeline { display: flex; flex-direction: column; max-width: 720px; }
+  .edu-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid rgba(107,45,15,0.1); }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-year { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--gold); padding-top: 0.3rem; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.875rem; color: var(--brown); margin-bottom: 0.4rem; font-weight: 500; }
+  .edu-note { font-size: 0.82rem; color: var(--muted); font-weight: 300; }
+
+  .contact-section { background: var(--brown); text-align: center; padding: 5rem; }
+  .contact-section .section-label { justify-content: center; }
+  .contact-section .section-label::before { display: none; }
+  .contact-email { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-style: italic; color: var(--gold-light); text-decoration: none; display: block; margin-bottom: 1.5rem; transition: opacity 0.2s; }
+  .contact-email:hover { opacity: 0.75; }
+  .contact-note { font-size: 0.875rem; color: rgba(245,240,232,0.6); margin-bottom: 2rem; font-weight: 300; }
+
+  footer { background: var(--brown-dark); padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-family: 'Playfair Display', serif; font-weight: 700; color: rgba(245,240,232,0.4); font-size: 0.9rem; }
+  .footer-note { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.25); text-transform: uppercase; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+  .metric-card { animation: fadeUp 0.6s ease both; }
+  .metric-card:nth-child(1) { animation-delay: 0.5s; }
+  .metric-card:nth-child(2) { animation-delay: 0.6s; }
+  .metric-card:nth-child(3) { animation-delay: 0.7s; }
+  .metric-card:nth-child(4) { animation-delay: 0.8s; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 380px; }
+    section { padding: 4rem 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .contact-section { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Anna Sukhija</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Digital Marketing Portfolio</div>
+    <h1 class="hero-name">Anna<br><em>Sukhija</em></h1>
+    <p class="hero-title">Social Media & Performance Marketing Specialist</p>
+    <p class="hero-bio">MSc Marketing (UCC) · BA Journalism & Mass Communication · Diploma in Digital Marketing. I build data-driven campaigns that grow audiences, convert attention into revenue, and tell brand stories that people remember.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-metrics">
+      <div class="metric-card">
+        <div class="metric-num">+35%</div>
+        <div class="metric-label">Engagement Rate Increase</div>
+        <div class="metric-platform">Instagram</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">+45%</div>
+        <div class="metric-label">Post Impressions Uplift</div>
+        <div class="metric-platform">LinkedIn</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">+25%</div>
+        <div class="metric-label">Click-Through Rate</div>
+        <div class="metric-platform">Meta Ads</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">6M+</div>
+        <div class="metric-label">Accounts Reached via Reels</div>
+        <div class="metric-platform">Instagram (90 days)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="skills" class="skills-section">
+  <div class="section-label">What I Bring</div>
+  <h2 class="section-title">Core <em>Competencies</em></h2>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Social Media Marketing</div>
+      <p class="skill-desc">Strategy, content planning, Reels production, community management, and platform analytics. Track record of growing organic reach and engagement across Instagram, LinkedIn, and YouTube.</p>
+      <div class="skill-tags"><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">YouTube</span><span class="tag">Reels Strategy</span></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">Paid Advertising</div>
+      <p class="skill-desc">Meta Ads (Facebook & Instagram), Google Ads across Search, Video, Shopping, and Apps. Audience targeting, A/B creative testing, and performance-focused campaign optimisation.</p>
+      <div class="skill-tags"><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">Google Shopping</span><span class="tag">Targeting</span></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">SEO & Technical</div>
+      <p class="skill-desc">On-page SEO, blog & product SEO, backlink building, XML sitemaps, robots.txt, PageSpeed optimisation, Google Search Console, and GTmetrix analysis — applied across two live e-commerce websites.</p>
+      <div class="skill-tags"><span class="tag">Yoast SEO</span><span class="tag">Technical SEO</span><span class="tag">Backlinks</span><span class="tag">Search Console</span></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Analytics & Data</div>
+      <p class="skill-desc">Google Analytics 4, Google Tag Manager (multi-container setup), Meta Business Suite. Translating data into actionable decisions that improve content performance by 30%+.</p>
+      <div class="skill-tags"><span class="tag">GA4</span><span class="tag">Google Tag Manager</span><span class="tag">Meta Business Suite</span></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Web Design & Development</div>
+      <p class="skill-desc">End-to-end WordPress/WooCommerce website builds — theme customisation, plugin configuration, responsive design, performance tuning, and Google My Business setup for local SEO.</p>
+      <div class="skill-tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">Elementor</span><span class="tag">Google My Business</span></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Content & Creative Strategy</div>
+      <p class="skill-desc">Brand storytelling, social media creatives, e-book production, thought-leadership content, and content calendars. Experience across health, fashion, and lifestyle verticals.</p>
+      <div class="skill-tags"><span class="tag">Content Strategy</span><span class="tag">Copywriting</span><span class="tag">E-Book Creation</span><span class="tag">Brand Voice</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section">
+  <div class="section-label">Selected Work</div>
+  <h2 class="section-title">Projects & <em>Case Studies</em></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-num">01</div>
+        <div class="project-type">E-Commerce · Fashion · Mental Health</div>
+        <div class="project-name">Wiv;d Wear</div>
+        <div class="project-tagline">A Wardrobe As Vibrant As You</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Built and marketed a mental-health-aware fashion e-commerce brand from the ground up. Handled the full digital stack — WordPress architecture, SEO, Google Analytics, Google Tag Manager, social creatives, and performance tracking.</p>
+        <div class="project-results">
+          <div class="results-title">Key Outcomes</div>
+          <div class="result-row"><span class="result-desc">Overall SEO Site Score</span><span class="result-metric">79 / 100 — Excellent</span></div>
+          <div class="result-row"><span class="result-desc">PageSpeed Performance (Desktop)</span><span class="result-metric">83</span></div>
+          <div class="result-row"><span class="result-desc">GTmetrix Site Structure</span><span class="result-metric">93%</span></div>
+          <div class="result-row"><span class="result-desc">User Growth (14-day window)</span><span class="result-metric">+160%</span></div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">WordPress</span><span class="tool-chip">WooCommerce</span><span class="tool-chip">Elementor</span><span class="tool-chip">Yoast SEO</span><span class="tool-chip">GA4</span><span class="tool-chip">GTM</span><span class="tool-chip">Search Console</span>
+        </div>
+        <a href="http://www.wividwear.com" target="_blank" class="project-url">↗ wividwear.com</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-num">02</div>
+        <div class="project-type">Health & Fitness · D2C Coaching</div>
+        <div class="project-name">Protone by Aanya</div>
+        <div class="project-tagline">ISSA-Certified Nutrition Coaching</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Full-funnel digital marketing for a certified nutritionist's coaching business. Managed Instagram (96K followers), YouTube (13.8K subscribers, 9.8M views), Google Ads, Google My Business, backlink strategy, and produced the brand's 7-Day Detox Diet e-book.</p>
+        <div class="project-results">
+          <div class="results-title">Key Outcomes</div>
+          <div class="result-row"><span class="result-desc">Instagram Reach (90-day period)</span><span class="result-metric">5.99M accounts</span></div>
+          <div class="result-row"><span class="result-desc">Search Console Impressions</span><span class="result-metric">6.93K</span></div>
+          <div class="result-row"><span class="result-desc">Total Backlink Profile</span><span class="result-metric">12.7K backlinks</span></div>
+          <div class="result-row"><span class="result-desc">Google My Business Rating</span><span class="result-metric">5.0 ★ (24 reviews)</span></div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-chip">Instagram</span><span class="tool-chip">YouTube</span><span class="tool-chip">Google Ads</span><span class="tool-chip">GMB</span><span class="tool-chip">SEMrush</span><span class="tool-chip">Yoast SEO</span><span class="tool-chip">GTM</span>
+        </div>
+        <a href="http://www.protone.fit" target="_blank" class="project-url">↗ protone.fit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="certs-section">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title" style="color:var(--cream);">Certifications <em style="color:var(--gold-light);">& Licences</em></h2>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">Analytics Certification</div></div>
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">Ads Search Certification</div></div>
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">Ads Video Certification</div></div>
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">Ads Measurement Certification</div></div>
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">AI-Powered Shopping Ads</div></div>
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">Ads Apps Certification</div></div>
+    <div class="cert-card"><div class="cert-issuer">Google</div><div class="cert-name">Digital Marketing Fundamentals</div></div>
+    <div class="cert-card"><div class="cert-issuer">HubSpot Academy</div><div class="cert-name">Social Media Marketing I & II Certified</div></div>
+    <div class="cert-card"><div class="cert-issuer">HubSpot Academy</div><div class="cert-name">Content Marketing Certified</div></div>
+    <div class="cert-card"><div class="cert-issuer">HubSpot Academy</div><div class="cert-name">Email Marketing Certified</div></div>
+    <div class="cert-card"><div class="cert-issuer">LinkedIn Marketing Labs</div><div class="cert-name">Marketing Fundamentals, Strategy & Creative Design</div></div>
+    <div class="cert-card"><div class="cert-issuer">SEMrush Academy</div><div class="cert-name">SEO Fundamentals · Mobile SEO · Local SEO</div></div>
+  </div>
+</section>
+
+<section id="education" class="education-section">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title">Education &amp; <em>Training</em></h2>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-year">MSc</div>
+      <div>
+        <div class="edu-degree">Master of Science in Marketing</div>
+        <div class="edu-school">University College Cork (UCC) — Ireland</div>
+        <div class="edu-note">Advanced study in consumer behaviour, digital strategy, brand management, and marketing analytics.</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">Diploma</div>
+      <div>
+        <div class="edu-degree">Diploma in Digital Marketing</div>
+        <div class="edu-school">Professional Digital Marketing Programme</div>
+        <div class="edu-note">Comprehensive training in SEO, paid media, content strategy, social media, and web analytics.</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">BA</div>
+      <div>
+        <div class="edu-degree">Bachelor of Arts — Journalism &amp; Mass Communication</div>
+        <div class="edu-school">Undergraduate Degree</div>
+        <div class="edu-note">Foundation in storytelling, audience research, media ethics, and strategic communication.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="section-label">Let's Work Together</div>
+  <h2 class="section-title" style="color:var(--cream);">Get in <em style="color:var(--gold-light);">Touch</em></h2>
+  <p class="contact-note">Open to full-time roles, freelance projects, and consulting opportunities in digital marketing.</p>
+  <a href="mailto:sukhija.anna16@gmail.com" class="contact-email">sukhija.anna16@gmail.com</a>
+  <div>
+    <a href="https://www.linkedin.com/in/anna-sukhija" target="_blank" class="btn-secondary" style="border-color:rgba(245,240,232,0.4);color:rgba(245,240,232,0.8);">View LinkedIn Profile →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Anna Sukhija — Marketing Portfolio</div>
+  <div class="footer-note">Digital Marketing · SEO · Social Media · Paid Ads</div>
+</footer>
+
+</body>
+</html>
